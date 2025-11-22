@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media App - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">Social Media App</div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search posts...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <div class="nav-center">
+                <a href="dashboard.html" class="nav-icon" title="Home">
+                    <i class="fas fa-house"></i>
+                    <span class="nav-label">Home</span>
+                </a>
+                <div class="nav-icon notifications-icon" onclick="toggleNotifications()" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge hidden" id="notificationBadge">0</span>
+                    <span class="nav-label">Notifications</span>
+                </div>
+                <div class="theme-toggle-container" title="Toggle Theme">
+                    <label class="theme-toggle-switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="theme-slider">
+                            <span class="theme-icon sun">☀️</span>
+                            <span class="theme-icon moon">🌙</span>
+                        </span>
+                    </label>
+                    <span class="nav-label">Theme</span>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <div class="profile-menu" onclick="openProfilePopup()">
+                    <img src="profile.jpg" alt="Profile" id="navProfilePic">
+                    <span id="navUserName">User</span>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar Menu -->
+    <div class="mobile-sidebar hidden" id="mobileSidebar">
+        <div class="mobile-sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-mobile-sidebar" id="closeMobileSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-sidebar-content">
+            <div class="mobile-menu-section">
+                <h4>Navigation</h4>
+                <ul class="mobile-sidebar-menu">
+                    <li class="mobile-menu-item" onclick="openEditProfile(); closeMobileSidebarFunc();">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </li>
+                    <li class="mobile-menu-item">
+                        <a href="#">
+                            <i class="fas fa-users"></i>
+                            <span>Friends</span>
+                        </a>
+                    </li>
+                    <li class="mobile-menu-item">
+                        <a href="#">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Saved Posts</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="mobile-menu-section">
+                <h4>Theme</h4>
+                <div class="theme-toggle-container mobile-theme-toggle">
+                    <label class="theme-toggle-switch">
+                        <input type="checkbox" id="mobileThemeToggle">
+                        <span class="theme-slider">
+                            <span class="theme-icon sun">☀️</span>
+                            <span class="theme-icon moon">🌙</span>
+                        </span>
+                    </label>
+                    <span>Dark Mode</span>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-section">
+                <h4>Sort Posts</h4>
+                <div class="mobile-sort-options">
+                    <button onclick="changeSort('latest'); closeMobileSidebarFunc();" class="mobile-sort-option">
+                        <span>Latest First</span>
+                        <i class="fas fa-check hidden sort-check" id="mobile-check-latest"></i>
+                    </button>
+                    <button onclick="changeSort('oldest'); closeMobileSidebarFunc();" class="mobile-sort-option">
+                        <span>Oldest First</span>
+                        <i class="fas fa-check hidden sort-check" id="mobile-check-oldest"></i>
+                    </button>
+                    <button onclick="changeSort('most_liked'); closeMobileSidebarFunc();" class="mobile-sort-option">
+                        <span>Most Liked</span>
+                        <i class="fas fa-check hidden sort-check" id="mobile-check-most_liked"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-section">
+                <button onclick="logout()" class="btn-danger mobile-logout-btn">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Popup -->
+    <div class="notifications-popup hidden" id="notificationsPopup">
+        <div class="popup-header">
+            <h3>Notifications</h3>
+            <span class="close-popup" onclick="toggleNotifications()">&times;</span>
+        </div>
+        <div class="popup-content" id="notificationsList">
+            <!-- Notifications will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-container">
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <ul class="sidebar-menu">
+                        <li class="menu-item" onclick="openEditProfile()">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <i class="fas fa-users"></i>
+                                <span>Friends</span>
+                            </a>
+                        </li>
+                        <li class="menu-item">
+                            <a href="#">
+                                <i class="fas fa-bookmark"></i>
+                                <span>Saved Posts</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Sort Posts</h3>
+                    <div class="sort-options">
+                        <button onclick="changeSort('latest')" class="sort-option">
+                            <span>Latest First</span>
+                            <i class="fas fa-check hidden sort-check" id="check-latest"></i>
+                        </button>
+                        <button onclick="changeSort('oldest')" class="sort-option">
+                            <span>Oldest First</span>
+                            <i class="fas fa-check hidden sort-check" id="check-oldest"></i>
+                        </button>
+                        <button onclick="changeSort('most_liked')" class="sort-option">
+                            <span>Most Liked</span>
+                            <i class="fas fa-check hidden sort-check" id="check-most_liked"></i>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Profile Popup with Logout -->
+            <div id="userProfilePopup" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-modal" id="closeProfile">&times;</span>
+                    <div class="profile-popup-content">
+                        <img src="profile.jpg" alt="Profile" id="popupProfilePic">
+                        <h2 id="popupName">User Name</h2>
+                        <p id="popupEmail">user@email.com</p>
+                        <p id="popupBio" class="bio-text">No bio yet</p>
+
+                        <button onclick="openEditProfile()" class="btn-primary">
+                            <i class="fas fa-edit"></i>
+                            <span>Edit Profile</span>
+                        </button>
+
+                        <button onclick="logout()" class="btn-danger">
+                            <i class="fas fa-right-from-bracket"></i>
+                            <span>Log Out</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Edit Popup -->
+            <div id="editProfilePopup" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-modal" id="closeEditProfile">&times;</span>
+                    <h2>Edit Profile</h2>
+
+                    <div class="profile-edit-form">
+                        <div class="profile-picture-edit">
+                            <img src="profile.jpg" alt="Profile" id="editProfilePic">
+                            <input type="file" id="profilePictureInput" accept="image/*" class="hidden">
+                            <button onclick="document.getElementById('profilePictureInput').click()" class="btn-secondary">
+                                Change Photo
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="editFirstName" placeholder="First Name">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="editSureName" placeholder="Surname">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="editEmail" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="editBio" placeholder="Bio..."></textarea>
+                        </div>
+
+                        <button onclick="saveProfile()" class="btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <main class="content">
+                <div class="content-inner">
+                    <!-- Create Post -->
+                    <div class="card create-post">
+                        <div class="post-header">
+                            <img src="profile.jpg" alt="Profile" id="createPostProfilePic">
+                            <input type="text" id="post-content" placeholder="What's on your mind?">
+                            <button onclick="handlePost()" class="btn-primary post-btn">Post</button>
+                        </div>
+
+                        <!-- Image Upload Section -->
+                        <div class="image-upload-section hidden">
+                            <div class="image-upload-buttons">
+                                <input type="file" id="postImage" accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('postImage').click()" class="btn-secondary">
+                                    <i class="fas fa-image"></i> Upload Image
+                                </button>
+                                
+                                <button type="button" onclick="openImageUrlModal()" class="btn-secondary">
+                                    <i class="fas fa-link"></i> Add Image URL
+                                </button>
+                            </div>
+                            <div id="imagePreview"></div>
+                        </div>
+
+                        <div class="post-actions">
+                            <button type="button" onclick="toggleImageUpload()" class="post-action-btn">
+                                <i class="fas fa-image"></i>
+                                <span>Photo</span>
+                            </button>
+                            <button type="button" onclick="openEmojiPicker()" class="post-action-btn">
+                                <i class="far fa-face-smile"></i>
+                                <span>Emoji</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Results -->
+                    <div class="search-results hidden" id="searchResults">
+                        <div class="search-results-header">
+                            <h3>Search Results</h3>
+                        </div>
+                        <div id="searchResultsContent">
+                            <!-- Search results will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Post Section -->
+                    <div id="post-section" class="posts-container">
+                        <!-- Posts will be loaded here by JavaScript -->
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="load-more-container">
+                        <button id="loadMoreBtn" onclick="loadMorePosts()" class="btn-primary hidden">
+                            Load More Posts
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
